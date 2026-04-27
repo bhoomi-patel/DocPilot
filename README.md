@@ -93,11 +93,3 @@ Document_assistance/
 4.  **Access**: Open `http://localhost:8000` in your browser.
 
 ---
-
-## Contributing
-Contributions are welcome! Please feel free to submit a Pull Request.
-
----
-<div align="center">
-Built for a more accessible and intelligent web.
-</div>
