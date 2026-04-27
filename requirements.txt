@@ -1,0 +1,29 @@
+# API Framework
+fastapi
+uvicorn
+python-multipart
+python-dotenv
+
+# Document Processing
+pypdf
+pymupdf
+python-docx
+python-pptx
+beautifulsoup4
+requests
+
+# Vector Database
+chromadb
+
+# Google Gemini AI
+google-generativeai
+
+# Text Processing
+langchain-text-splitters
+
+# Image Processing
+Pillow
+
+# Accessibility / Utils
+pyttsx3
+pydantic

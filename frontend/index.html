@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocPilot AI Document Assistant</title>
+    <meta name="description"
+        content="DocPilot is an intelligent AI-powered document assistant that helps you understand and interact with your documents effortlessly.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css?v=3">
+</head>
+
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Premium Greeting Overlay -->
+    <div class="greeting-overlay" id="greetingOverlay">
+        <div class="greeting-content glass-card">
+            <div class="greeting-logo">
+                <i class="fas fa-brain fa-3x"></i>
+                <h1>DocPilot</h1>
+            </div>
+            <div class="greeting-text">
+                <h2>Welcome to Your Future Assistant</h2>
+                <p>An inclusive, AI-powered document intelligence platform designed for everyone.</p>
+            </div>
+            <div class="greeting-actions">
+                <button class="btn btn-primary btn-lg" id="enterAppBtn">
+                    <span>Enter Workspace</span>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            <div class="greeting-accessibility-note">
+                <i class="fas fa-universal-access"></i>
+                <span>Optimized for screen readers and voice navigation</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Main Sidebar Overlay -->
+        <div class="main-sidebar-overlay" id="mainSidebarOverlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <h1>DocPilot</h1>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle Sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav" role="navigation" aria-label="Main Navigation">
+                <button class="nav-item active" data-view="upload" id="uploadNav" aria-label="Upload Documents View">
+                    <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i>
+                    <span>Upload Documents</span>
+                </button>
+                <button class="nav-item" data-view="library" id="documentsNav" aria-label="My Documents View">
+                    <i class="fas fa-folder-open" aria-hidden="true"></i>
+                    <span>My Documents</span>
+                </button>
+                <button class="nav-item" data-view="chat" id="chatNav" aria-label="Chat Assistant View">
+                    <i class="fas fa-comments" aria-hidden="true"></i>
+                    <span>Chat Assistant</span>
+                </button>
+                <button class="nav-item" data-view="accessibility" id="accessibilityNav"
+                    aria-label="Accessibility Settings View">
+                    <i class="fas fa-universal-access" aria-hidden="true"></i>
+                    <span>Accessibility</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="accessibility-quick-toggle">
+                    <button class="icon-btn" id="toggleDarkMode" title="Toggle Dark Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="icon-btn" id="toggleTTS" title="Toggle Text-to-Speech">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 id="pageTitle">Upload Documents</h2>
+                </div>
+                <div class="header-right">
+                    <button class="guide-btn" id="openGuideBtn">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>How to use?</span>
+                        <span class="btn-pulse"></span>
+                    </button>
+                    <div class="user-profile-container">
+                        <div class="user-profile" role="button" aria-haspopup="true" aria-expanded="false"
+                            aria-label="User Profile" id="userProfileBtn">
+                            <i class="fas fa-user-circle" aria-hidden="true"></i>
+                        </div>
+                        <div class="profile-dropdown glass-card" id="profileDropdown">
+                            <div class="profile-header">
+                                <div class="profile-avatar">
+                                    <i class="fas fa-user-circle"></i>
+                                </div>
+                                <div class="profile-info">
+                                    <h4 id="userNameDisplay">Workspace Guest</h4>
+                                    <p id="userEmailDisplay">Sign in to access files</p>
+                                </div>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <nav class="dropdown-nav">
+                                <a href="#" class="dropdown-item" id="openSettingsBtn">
+                                    <i class="fas fa-user-cog"></i>
+                                    <span>Account Settings</span>
+                                </a>
+                                <a href="#" class="dropdown-item" id="openActivityBtn">
+                                    <i class="fas fa-history"></i>
+                                    <span>Activity Log</span>
+                                </a>
+                                <a href="#" class="dropdown-item" id="openHelpBtn">
+                                    <i class="fas fa-question-circle"></i>
+                                    <span>Help</span>
+                                </a>
+                            </nav>
+                            <div class="dropdown-divider"></div>
+                            <button class="dropdown-item logout-btn">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Sign Out</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Views -->
+            <div class="content-wrapper">
+                <!-- Upload View -->
+                <section class="view-section active" id="uploadView">
+                    <div class="dashboard-grid">
+                        <!-- Left Panel: DocPilot Info & Guide -->
+                        <div class="info-panel glass-card">
+                            <div class="info-header">
+                                <div class="brain-icon-wrapper">
+                                    <i class="fas fa-brain fa-2x"></i>
+                                    <div class="pulse-ring"></div>
+                                </div>
+                                <h3>DocPilot Intelligence</h3>
+                            </div>
+
+                            <div class="info-body">
+                                <div class="workspace-roadmap">
+                                    <h4>🚀 Your Workspace Roadmap</h4>
+                                    <div class="roadmap-step">
+                                        <div class="step-dot"></div>
+                                        <div class="step-text"><strong>1. Upload:</strong> Feed the AI by uploading your
+                                            PDFs.</div>
+                                    </div>
+                                    <div class="roadmap-step">
+                                        <div class="step-dot"></div>
+                                        <div class="step-text"><strong>2. Chat:</strong> Ask questions about your
+                                            technical documents.</div>
+                                    </div>
+                                    <div class="roadmap-step">
+                                        <div class="step-dot"></div>
+                                        <div class="step-text"><strong>3. Listen:</strong> Activate TTS to hear your
+                                            answers out loud.</div>
+                                    </div>
+                                </div>
+
+                                <div class="magic-shortcuts">
+                                    <h4>🎙️ Magic Command Center</h4>
+                                    <p>Hands-free navigation is active. Try saying:</p>
+                                    <ul>
+                                        <li>"DocPilot, go to chat"</li>
+                                        <li>"DocPilot, read last answer"</li>
+                                        <li>"DocPilot, talk slower"</li>
+                                    </ul>
+                                </div>
+
+                                <div class="help-mini-card">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <div>
+                                        <span>Pro Tip:</span>
+                                        <p>Highlight any text in a document to get an instant AI explanation.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Upload Section -->
+                        <div class="upload-container">
+                            <div class="upload-card glass-card">
+                                <div class="upload-icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <h3>Workspace Ingestion</h3>
+                                <p>Drag and drop documents here, or click to browse</p>
+
+                                <div class="drop-zone" id="dropZone" role="region" aria-label="File Upload Drop Zone"
+                                    tabIndex="0" aria-describedby="uploadInstructions">
+                                    <p id="uploadInstructions" class="sr-only">Press Alt plus U to browse files
+                                        directly, or press Enter to open the file picker. Use Arrow keys to navigate
+                                        once files are selected.</p>
+                                    <input type="file" id="fileInput"
+                                        accept=".pdf,.txt,.docx,.pptx,.md,.py,.js,.html,.css,.jpg,.jpeg,.png,.gif,.webp,.svg"
+                                        multiple hidden aria-label="Choose documents to upload">
+                                    <div class="drop-zone-content">
+                                        <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i>
+                                        <p>Drop files here or <button class="browse-btn" id="browseFilesBtn">choose
+                                                documents</button></p>
+                                        <small>Supports PDF, DOCX, PPTX, TXT, Code &amp; Images (JPG, PNG,
+                                            GIF...)</small>
+                                    </div>
+                                </div>
+
+                                <div id="uploadStatus" class="sr-only" aria-live="polite"></div>
+                                <div id="fileList" class="file-list" role="list"
+                                    aria-label="Documents staged for upload"></div>
+
+                                <div class="upload-config">
+                                    <h3>Intelligence Mode</h3>
+                                    <div class="intelligence-modes">
+                                        <div class="mode-card active" id="liteMode" onclick="selectMode('lite')">
+                                            <div class="mode-icon">
+                                                <i class="fas fa-bolt"></i>
+                                            </div>
+                                            <div class="mode-info">
+                                                <h4>Lite Scan</h4>
+                                                <p>Fastest extraction, best for digital documents.</p>
+                                            </div>
+                                            <div class="mode-status">
+                                                <i class="fas fa-check-circle"></i>
+                                            </div>
+                                        </div>
+                                        <div class="mode-card" id="deepMode" onclick="selectMode('deep')">
+                                            <div class="mode-icon">
+                                                <i class="fas fa-brain"></i>
+                                            </div>
+                                            <div class="mode-info">
+                                                <h4>Deep Brain</h4>
+                                                <p>Full OCR & image analysis for scanned PDFs.</p>
+                                            </div>
+                                            <div class="mode-status">
+                                                <i class="fas fa-check-circle"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Hidden inputs to maintain compatibility with app.js -->
+                                    <input type="checkbox" id="autoIndex" checked style="display: none;">
+                                    <input type="checkbox" id="extractImages" style="display: none;">
+                                </div>
+
+                                <div class="url-ingest-container">
+                                    <h3>Knowledge Link</h3>
+                                    <div class="url-input-wrapper glass-card">
+                                        <div class="url-input-icon">
+                                            <i class="fas fa-link"></i>
+                                        </div>
+                                        <input type="url" id="webUrlInput"
+                                            placeholder="Paste article or website URL (e.g., https://...)"
+                                            aria-label="Paste web URL">
+                                        <button class="btn btn-secondary btn-sm" id="ingestUrlBtn">
+                                            <i class="fas fa-plus"></i> Add Link
+                                        </button>
+                                    </div>
+                                    <p class="url-meta">Instantly sync web articles or online documentation to your
+                                        brainpower.</p>
+                                </div>
+
+
+                                <button class="btn btn-primary" id="uploadBtn" disabled>
+                                    <i class="fas fa-upload"></i>
+                                    Upload Documents
+                                </button>
+                            </div>
+
+                            <div class="upload-stats">
+                                <div class="stat-card modern-card">
+                                    <div class="stat-visual">
+                                        <i class="fas fa-file-pdf"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <h4 id="totalDocs">0</h4>
+                                        <p>My Documents</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card modern-card">
+                                    <div class="stat-visual">
+                                        <i class="fas fa-layer-group"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <h4 id="totalChunks">0</h4>
+                                        <p>Processed Chunks</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card modern-card highlight-card" id="brainpowerCard">
+                                    <div class="stat-visual">
+                                        <i class="fas fa-brain"></i>
+                                        <div class="brain-glow"></div>
+                                    </div>
+                                    <div class="stat-details">
+                                        <div class="brainpower-header">
+                                            <h4 id="brainpowerLevel">0%</h4>
+                                            <span>Brainpower</span>
+                                        </div>
+                                        <div class="brain-bar-outer">
+                                            <div class="brain-bar-inner" id="brainpowerBar" style="width: 0%"></div>
+                                        </div>
+                                        <p class="stat-meta">Knowledge Depth</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Documents View (Library) -->
+                <section class="view-section" id="libraryView">
+                    <div class="documents-container">
+                        <div class="documents-header">
+                            <div class="filter-controls">
+                                <button class="filter-btn active" data-filter="all">
+                                    <i class="fas fa-th"></i> All
+                                </button>
+                                <button class="filter-btn" data-filter="recent">
+                                    <i class="fas fa-clock"></i> Recent
+                                </button>
+                                <button class="filter-btn" data-filter="indexed">
+                                    <i class="fas fa-check-circle"></i> Indexed
+                                </button>
+                            </div>
+                            <button class="btn btn-secondary" id="refreshDocs">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+
+                        <div class="documents-grid" id="documentsGrid">
+                            <!-- Documents will be loaded here dynamically -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Chat View -->
+                <section class="view-section" id="chatView">
+                    <div class="chat-container">
+                        <!-- Chat Sidebar Overlay -->
+                        <div class="chat-sidebar-overlay" id="chatSidebarOverlay"></div>
+                        <div class="chat-sidebar glass-card" id="chatSidebar">
+                            <div class="sidebar-top">
+                                <h3>Document Context</h3>
+                                <button class="icon-btn" id="closeChatSidebar"><i class="fas fa-times"></i></button>
+                            </div>
+                            <div class="context-selector">
+                                <label>
+                                    <input type="radio" name="chatMode" value="all" checked>
+                                    <span>All Documents</span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="chatMode" value="single">
+                                    <span>Single Document</span>
+                                </label>
+                            </div>
+                            <select id="documentSelector" class="document-select" disabled>
+                                <option value="">Select a document...</option>
+                            </select>
+
+                            <div class="suggested-questions">
+                                <h4>Suggested Questions</h4>
+                                <div class="suggestions-list" id="suggestionsList">
+                                    <button class="suggestion-btn">What is the main topic?</button>
+                                    <button class="suggestion-btn">Summarize key points</button>
+                                    <button class="suggestion-btn">Explain technical terms</button>
+                                    <button class="suggestion-btn">List important dates</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chat-main">
+                            <div class="chat-header" id="chatHeader">
+                                <button class="icon-btn chat-sidebar-toggle" id="toggleChatSidebar"
+                                    title="Toggle Document Context">
+                                    <i class="fas fa-sliders-h"></i>
+                                </button>
+                                <div id="chatContextDisplay">
+                                    <i class="fas fa-layer-group"></i>
+                                    <span>Context: <strong>All Documents</strong></span>
+                                    <button id="previewDocBtn" class="preview-trigger-btn">
+                                        <i class="fas fa-eye"></i> Preview
+                                    </button>
+                                </div>
+
+                                <div class="header-controls">
+                                    <div class="language-selector">
+                                        <label for="outputLanguage"><i class="fas fa-language"></i></label>
+                                        <select id="outputLanguage">
+                                            <option value="English">English</option>
+                                            <option value="Hindi">Hindi</option>
+                                            <option value="Marathi">Marathi</option>
+                                            <option value="Gujarati">Gujarati</option>
+                                            <option value="Spanish">Spanish</option>
+                                            <option value="French">French</option>
+                                            <option value="German">German</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="welcome-message">
+                                    <i class="fas fa-robot"></i>
+                                    <h3>Welcome to DocPilot Chat!</h3>
+                                    <p>Ask me anything about your uploaded documents. I'll provide accurate answers with
+                                        citations.</p>
+                                </div>
+                            </div>
+
+                            <div class="chat-input-container">
+                                <div class="chat-input-wrapper glass-card">
+                                    <textarea id="chatInput" placeholder="Ask a question about your documents..."
+                                        rows="1" aria-label="Type your question here"></textarea>
+                                    <div class="chat-actions">
+                                        <button class="icon-btn" id="attachBtn" title="Attach Document"
+                                            aria-label="Attach Document">
+                                            <i class="fas fa-paperclip" aria-hidden="true"></i>
+                                        </button>
+                                        <button class="icon-btn" id="toggleMic" title="Voice Input"
+                                            aria-label="Start voice input">
+                                            <i class="fas fa-microphone" aria-hidden="true"></i>
+                                        </button>
+                                        <button class="btn btn-primary" id="sendMessageBtn" aria-label="Send message">
+                                            <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Draggable Resizer (Shown only when preview is active) -->
+                        <div class="chat-resizer" id="chatResizer" title="Drag to resize">
+                            <div class="resizer-handle"></div>
+                        </div>
+
+                        <!-- Side PDF Preview -->
+                        <div class="side-preview glass-card" id="sidePreview">
+                            <div class="preview-header">
+                                <h4><i class="fas fa-file-pdf"></i> Document Preview</h4>
+                                <button class="icon-btn" id="hideSidePreview"><i class="fas fa-times"></i></button>
+                            </div>
+                            <div class="preview-content">
+                                <iframe id="sidePdfFrame" src="" frameborder="0"></iframe>
+                                <img id="sideImageViewer" src="" alt="Side Document Preview"
+                                    style="display: none; max-width: 100%; height: auto; object-fit: contain;">
+                                <div id="sideTextViewer"
+                                    style="display: none; padding: 1.5rem; overflow-y: auto; background: var(--bg-card); color: var(--text-primary); font-family: 'Inter', sans-serif; white-space: pre-wrap; height: 100%;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Accessibility View -->
+                <section class="view-section" id="accessibilityView">
+                    <div class="accessibility-container">
+                        <div class="accessibility-card glass-card">
+                            <h3><i class="fas fa-universal-access"></i> Accessibility Settings</h3>
+
+                            <div class="setting-group">
+                                <h4>Text-to-Speech</h4>
+                                <div class="setting-item">
+                                    <label>
+                                        <span>Enable TTS</span>
+                                        <input type="checkbox" id="enableTTS" class="toggle-switch">
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label>
+                                        <span>Speech Rate</span>
+                                        <input type="range" id="speechRate" min="0.5" max="2" step="0.1" value="1">
+                                        <span id="speechRateValue">1.0x</span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label>
+                                        <span>Voice</span>
+                                        <select id="voiceSelect" class="voice-select">
+                                            <option value="auto">Auto-detect language</option>
+                                        </select>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label>
+                                        <span style="color: var(--primary-color); font-weight: 600;">Magic Command Mode
+                                            (Hands-Free)</span>
+                                        <input type="checkbox" id="enableMagicMode" class="toggle-switch">
+                                    </label>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Say
+                                        "DocPilot" followed by a command.</p>
+                                </div>
+                            </div>
+
+                            <div class="setting-group">
+                                <h4>Clarity Mode</h4>
+                                <div class="setting-item">
+                                    <label>
+                                        <span>Expand Abbreviations</span>
+                                        <input type="checkbox" id="expandAbbr" class="toggle-switch" checked>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label>
+                                        <span>Simplify Complex Sentences</span>
+                                        <input type="checkbox" id="simplifySentences" class="toggle-switch" checked>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="setting-group">
+                                <h4>Visual Enhancements</h4>
+                                <div class="setting-item">
+                                    <label>
+                                        <span>Generate Image Descriptions</span>
+                                        <input type="checkbox" id="imageDescriptions" class="toggle-switch" checked>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label>
+                                        <span>High Contrast Mode</span>
+                                        <input type="checkbox" id="highContrast" class="toggle-switch">
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label>
+                                        <span>Font Size</span>
+                                        <input type="range" id="fontSize" min="12" max="24" step="1" value="16">
+                                        <span id="fontSizeValue">16px</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary" id="saveAccessibilitySettings">
+                                <i class="fas fa-save"></i> Save Settings
+                            </button>
+                        </div>
+
+                        <div class="tts-demo glass-card">
+                            <h3><i class="fas fa-volume-up"></i> Test Text-to-Speech</h3>
+                            <textarea id="ttsTestInput" placeholder="Enter text to test text-to-speech..."
+                                rows="5"></textarea>
+                            <div class="tts-controls">
+                                <button class="btn btn-secondary" id="playTTS">
+                                    <i class="fas fa-play"></i> Play
+                                </button>
+                                <button class="btn btn-secondary" id="pauseTTS">
+                                    <i class="fas fa-pause"></i> Pause
+                                </button>
+                                <button class="btn btn-secondary" id="stopTTS">
+                                    <i class="fas fa-stop"></i> Stop
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader">
+            <div class="spinner"></div>
+            <p id="loadingText">Processing...</p>
+        </div>
+    </div>
+
+    <!-- PDF Viewer Modal -->
+    <div class="modal-overlay" id="pdfModal">
+        <div class="pdf-modal-container glass-card">
+            <div class="modal-header">
+                <h3 id="pdfTitle">Document Viewer</h3>
+                <div class="modal-actions">
+                    <span id="pageProgress"></span>
+                    <button class="icon-btn" id="closePdfModal"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+            <div class="pdf-viewer-content">
+                <iframe id="pdfFrame" src="" frameborder="0"></iframe>
+                <img id="imageViewer" src="" alt="Document Preview"
+                    style="display: none; max-width: 100%; max-height: 100%; object-fit: contain; margin: auto;">
+                <div id="textViewer"
+                    style="display: none; padding: 2rem; overflow-y: auto; background: var(--bg-card); color: var(--text-primary); font-family: 'Inter', sans-serif; white-space: pre-wrap; height: 100%;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authentication Overlay -->
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-card glass-card">
+            <!-- Login Form -->
+            <div id="loginSection">
+                <div class="auth-header">
+                    <i class="fas fa-brain"></i>
+                    <h2>Welcome Back</h2>
+                    <p>Please sign in to access your documents</p>
+                </div>
+                <form class="auth-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="loginEmail" placeholder="e.g., test@docpilot.ai" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="loginPassword" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span>Sign In</span>
+                        <i class="fas fa-sign-in-alt"></i>
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    <p>New here? <a href="#" class="toggle-auth" data-target="signup">Create an account</a></p>
+                </div>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div id="signupSection" style="display: none;">
+                <div class="auth-header">
+                    <i class="fas fa-user-plus"></i>
+                    <h2>Create Account</h2>
+                    <p>Join DocPilot to start managing documents</p>
+                </div>
+                <form class="auth-form" id="signupForm">
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="signupName" placeholder="e.g., John Doe" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="signupEmail" placeholder="e.g., user@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="signupPassword" placeholder="Min. 8 characters" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span>Create Account</span>
+                        <i class="fas fa-user-check"></i>
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" class="toggle-auth" data-target="login">Sign In</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Guide Modal -->
+    <div class="modal-overlay" id="guideModal">
+        <div class="guide-container glass-card">
+            <button class="close-guide" id="closeGuideBtn"><i class="fas fa-times"></i></button>
+            <div class="guide-header">
+                <div class="guide-icon-box">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h2>Getting Started with DocPilot</h2>
+                <p>Master your documents in 3 simple steps</p>
+            </div>
+            <div class="guide-steps">
+                <div class="guide-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Step 1: Ingest Documents</h4>
+                        <p>Go to the dashboard and upload your data. <strong>Lite Scan</strong> is for simple PDFs,
+                            while <strong>Deep Brain</strong> uses AI to "see" your charts and images. This creates the
+                            "Brainpower" needed for the assistant.</p>
+                    </div>
+                </div>
+                <div class="guide-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Step 2: Contextual Chat</h4>
+                        <p>Once uploaded, switch to <strong>Chat Assistant</strong>. You can ask anything! Use the
+                            side-slider to pick a specific file for precise answers, or chat with everything at once.
+                        </p>
+                    </div>
+                </div>
+                <div class="guide-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Step 3: Accessibility & Voice</h4>
+                        <p>Enable <strong>Text-to-Speech</strong> in the top bar. You can navigate 100% hands-free by
+                            saying "DocPilot" followed by commands like "go to chat" or "repeat last answer".</p>
+                    </div>
+                </div>
+                <div class="guide-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Step 4: Smart Selection</h4>
+                        <p>Read any document preview. If you find a hard word, simply <strong>highlight it</strong>. A
+                            magic tooltip will appear to define and explain the context for you.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-footer">
+                <button class="btn btn-primary btn-block" id="startExploringBtn">Start Exploring</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js?v=3"></script>
+</body>
+
+</html>

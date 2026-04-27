@@ -1,0 +1,32 @@
+# Environment variables
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+*.pyc
+# Local Data (Vector DB and Uploads)
+data/
+*.pdf
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Caches
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+test_errors.txt
+
